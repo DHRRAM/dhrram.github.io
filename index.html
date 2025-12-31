@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Homework 2</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body>
+  <h3>DS-4630 / CS-5630 / CS-6630 Homework 2</h3>
+  <h4>Hand-Tuned Solution</h4>
+  <address>
+    <span>Dhruv Ram</span>
+    <span>u1589951@umail.utah.edu</span>
+    <span>u1589951</span>
+  </address>
+  
+  <div class="nav-links">
+    <a href="llm_system/index.html">LLM Generated System Level</a>
+    <a href="llm_vis/index.html">LLM Generated Per-Visualization</a>
+  </div>
+  <hr />
+  <br />
+
+  <div class="toolbox">
+
+    <span>
+      <label>Dataset:</label>
+      <select id="dataset">
+        <option value="coffee_downtown.csv">Downtown</option>
+        <option value="coffee_uptown.csv">Uptown</option>
+        <option value="coffee_suburb.csv">Suburb</option>
+        <option value="coffee_airport.csv">Airport</option>
+      </select>
+    </span>
+    <span>
+      <label>Data Metric</label>
+      <select id="metric">
+        <option value="cups_sold">Cups Sold</option>
+        <option value="avg_price">Average Price</option>
+      </select>
+    </span>
+  </div>
+  <br />
+
+  <div class="row chart">
+    <div class="chart">
+      <h2>Histogram</h2>
+      <div id="Histogram-div"></div>
+    </div>
+    <div class="chart">
+      <h2>Line Chart</h2>
+      <div id="Linechart-div"></div>
+    </div>
+  </div>
+
+  <div class="row chart">
+    <div class="chart">
+      <h2>Stacked Area Chart</h2>
+      <div id="StackedArea-div"></div>
+    </div>
+    <div class="chart">
+      <h2>Scatterplot</h2>
+      <div id="Scatterplot-div"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
