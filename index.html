@@ -3,69 +3,60 @@
 
 <head>
   <meta charset="UTF-8" />
-  <title>Homework 2</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhruv Ram - VFX Generalist Portfolio</title>
   <link rel="stylesheet" href="style.css"/>
-  <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
 
 <body>
-  <h3>DS-4630 / CS-5630 / CS-6630 Homework 2</h3>
-  <h4>Hand-Tuned Solution</h4>
-  <address>
-    <span>Dhruv Ram</span>
-    <span>u1589951@umail.utah.edu</span>
-    <span>u1589951</span>
-  </address>
-  
-  <div class="nav-links">
-    <a href="llm_system/index.html">LLM Generated System Level</a>
-    <a href="llm_vis/index.html">LLM Generated Per-Visualization</a>
-  </div>
-  <hr />
-  <br />
+  <!-- Logo Section -->
+  <header class="logo-container">
+    <img src="images/logo.png" alt="Dhruv Ram Logo" class="logo" />
+  </header>
 
-  <div class="toolbox">
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs">
+    <a href="index.html" class="nav-tab active">Demo Reel</a>
+    <a href="work.html" class="nav-tab">Work</a>
+    <a href="#" class="nav-tab">2D Art</a>
+    <a href="#" class="nav-tab">Blogs</a>
+    <a href="#" class="nav-tab">About</a>
+  </nav>
 
-    <span>
-      <label>Dataset:</label>
-      <select id="dataset">
-        <option value="coffee_downtown.csv">Downtown</option>
-        <option value="coffee_uptown.csv">Uptown</option>
-        <option value="coffee_suburb.csv">Suburb</option>
-        <option value="coffee_airport.csv">Airport</option>
-      </select>
-    </span>
-    <span>
-      <label>Data Metric</label>
-      <select id="metric">
-        <option value="cups_sold">Cups Sold</option>
-        <option value="avg_price">Average Price</option>
-      </select>
-    </span>
-  </div>
-  <br />
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Name and Title -->
+    <div class="hero-section">
+      <h1 class="name">Dhruv Ram</h1>
+      <h2 class="title">VFX Generalist</h2>
+    </div>
 
-  <div class="row chart">
-    <div class="chart">
-      <h2>Histogram</h2>
-      <div id="Histogram-div"></div>
+    <!-- Demo Reel Video -->
+    <div class="video-container">
+      <video controls class="demo-reel">
+        <source src="videos/20250524_DemoReel.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <p class="video-caption">Demo Reel</p>
     </div>
-    <div class="chart">
-      <h2>Line Chart</h2>
-      <div id="Linechart-div"></div>
-    </div>
-  </div>
+  </main>
 
-  <div class="row chart">
-    <div class="chart">
-      <h2>Stacked Area Chart</h2>
-      <div id="StackedArea-div"></div>
-    </div>
-    <div class="chart">
-      <h2>Scatterplot</h2>
-      <div id="Scatterplot-div"></div>
-    </div>
-  </div>
+  <!-- Bottom Buttons -->
+  <footer class="footer-buttons">
+    <a href="mailto:dhruvram.dr@gmail.com" class="btn btn-email">
+      <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+      </svg>
+      Contact
+    </a>
+    <a href="20251229_DhruvRamResume.pdf" target="_blank" class="btn btn-resume">
+      <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+        <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+      </svg>
+      Resume
+    </a>
+  </footer>
 
   <script src="script.js"></script>
 </body>
