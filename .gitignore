@@ -1,1 +1,4 @@
 .DS_Store
+
+# Hosted as a GitHub Release asset; preserve the local MOV without committing it.
+/videos/Adishesha.mov

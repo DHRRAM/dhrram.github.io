@@ -10,6 +10,27 @@
   },
   "projects": [
     {
+      "slug": "adishesha",
+      "title": "Adishesha",
+      "categories": [
+        "Programming"
+      ],
+      "summary": "A journey through a teapot’s spout into a seemingly endless world of glowing shapes, colorful glass, and repeating patterns. Created with Adishesha, my custom renderer.",
+      "poster": "images/posters/adishesha.jpg",
+      "media": [
+        {
+          "type": "video",
+          "src": "https://github.com/DHRRAM/dhrram.github.io/releases/download/adishesha-1440p/Adishesha.mov",
+          "poster": "images/posters/adishesha.jpg",
+          "caption": "Final render"
+        }
+      ],
+      "tools": [
+        "C++",
+        "Blender"
+      ]
+    },
+    {
       "slug": "soloists-symphony",
       "title": "Soloist’s Symphony",
       "categories": [

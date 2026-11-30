@@ -1,7 +1,7 @@
 """Generate the static portfolio: python scripts/build.py (standard library only)."""
 from pathlib import Path
 from html import escape
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 import json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,6 +13,8 @@ def e(value):
 
 
 def asset(path, prefix=''):
+    if urlsplit(path).scheme in ('http', 'https'):
+        return e(path)
     return e(prefix + quote(path, safe='/'))
 
 
@@ -74,9 +76,11 @@ def video_embed(video_id, caption, poster, prefix=''):
 
 def media_item(media, project, prefix='../'):
     caption = e(media['caption'])
+    is_mov = media['type'] == 'video' and Path(urlsplit(media['src']).path).suffix.lower() == '.mov'
     if media['type'] == 'video':
+        mime_type = 'video/quicktime' if is_mov else 'video/mp4'
         content = f'''<video controls playsinline preload="none" poster="{asset(media['poster'], prefix)}" aria-label="{e(project['title'])} — {caption}">
-          <source src="{asset(media['src'], prefix)}" type="video/mp4">
+          <source src="{asset(media['src'], prefix)}" type="{mime_type}">
           <a href="{asset(media['src'], prefix)}">Download the video</a>
         </video>'''
     elif media['type'] == 'youtube':
@@ -86,6 +90,8 @@ def media_item(media, project, prefix='../'):
         content = f'<a href="{asset(media["src"], prefix)}" data-lightbox data-caption="{caption}"><img class="detail-image" src="{asset(media.get("preview", media["src"]), prefix)}" alt="{e(project["title"])} — {caption}"{dimensions} loading="lazy" decoding="async"></a>'
     original = media.get('original')
     external = f' <a href="{e(original)}" target="_blank" rel="noopener">Watch on YouTube ↗</a>' if original else ''
+    if is_mov:
+        external += f' <a href="{asset(media["src"], prefix)}" download>Download original MOV</a>'
     return f'<figure class="media-item">{content}<figcaption>{caption}{external}</figcaption></figure>'
 
 
@@ -101,7 +107,9 @@ def lightbox():
 
 def build_home():
     reel = DATA['reel']
-    featured = ''.join(project_card(p) for p in [DATA['projects'][0], DATA['projects'][1], DATA['projects'][6]])
+    projects_by_slug = {project['slug']: project for project in DATA['projects']}
+    featured = ''.join(project_card(projects_by_slug[slug]) for slug in
+                       ['soloists-symphony', 'kosmos', 'storm-battle'])
     body = f'''<main id="main" class="wrap home-main">
       <section class="hero" aria-labelledby="home-title">
         <div class="hero-heading"><div><p class="eyebrow">Modeling · Compositing · Creative tools</p><h1 id="home-title">Dhruv Ram</h1></div><p class="hero-role">VFX<br>Generalist<span class="role-mark" aria-hidden="true">↗</span></p></div>

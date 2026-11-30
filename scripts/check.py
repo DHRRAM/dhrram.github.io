@@ -70,14 +70,15 @@ work = documents[(ROOT / 'work.html').resolve()]
 work_cards = [a for _, a in work.tags if 'project-card' in a.get('class', '').split()]
 art = documents[(ROOT / '2d-art.html').resolve()]
 art_cards = [a for _, a in art.tags if 'art-card' in a.get('class', '').split()]
-assert len(work_cards) == len(DATA['projects']) == 19
+assert len(work_cards) == len(DATA['projects'])
 assert len(art_cards) == len(DATA['artworks']) + 1 == 18
-assert len(list((ROOT / 'projects').glob('*.html'))) == 19
+assert {path.stem for path in (ROOT / 'projects').glob('*.html')} == {p['slug'] for p in DATA['projects']}
 assert len({p['slug'] for p in DATA['projects']}) == len(DATA['projects'])
-assert len(DATA['projects'][0]['sections']) == 3
-assert sum(len(s['text'].split()) for s in DATA['projects'][0]['sections']) < 300
+symphony = next(p for p in DATA['projects'] if p['slug'] == 'soloists-symphony')
+assert len(symphony['sections']) == 3
+assert sum(len(s['text'].split()) for s in symphony['sections']) < 300
 assert not list(ROOT.glob('*blog*.html'))
 if errors:
     raise SystemExit('\n'.join(errors))
 print(f'PASS: {len(pages)} pages; all local links, fragments, fonts, images, videos, and résumé resolve.')
-print('PASS: 19 project routes, 18 art works, no blog section or placeholder links, concise case study.')
+print(f'PASS: {len(DATA["projects"])} project routes, 18 art works, no blog section or placeholder links, concise case study.')

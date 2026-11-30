@@ -22,4 +22,8 @@ Work cards link to individual static pages under `projects/`. Categories filter 
 
 Existing MP4s play locally with native controls. Projects with no local video use the same YouTube sources as the Wix site; their players load after a click and need an internet connection. A Vimeo link preserves the original demo reel destination. Full-size artwork stays local; smaller previews keep galleries light. The résumé already in the repo is retained.
 
+The site deploys through GitHub Pages from the root of `main` after changes are committed and pushed. Replacing a file on your computer does not update the published site automatically.
+
+Adishesha uses the supplied 2560 × 1440 ProRes MOV without re-encoding. The MOV is hosted as an asset of the `adishesha-1440p` GitHub Release because it exceeds GitHub's regular file size limit. Its local copy in `videos/Adishesha.mov` is ignored by Git; the project references the release download URL in `content/portfolio.json`. For a future replacement, upload the new MOV as a new release asset, update that URL, rebuild, and push the site. The visible download link provides access when a browser cannot play the MOV inline.
+
 Migration scope and original content references are recorded in `docs/migration.md`; downloaded asset origins are recorded in `docs/asset-sources.json`.
