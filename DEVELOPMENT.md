@@ -1,0 +1,25 @@
+This is a static HTML/CSS/JavaScript portfolio. The generated HTML is committed and can be served directly; visitors do not need Python, a framework, or a build service.
+
+To preview locally from this directory:
+
+```powershell
+python -m http.server 8000
+```
+
+Open http://localhost:8000. A static host can serve this directory as-is, including `projects/`, `images/`, `videos/`, `fonts/`, the résumé PDF, `style.css`, and `script.js`.
+
+Content lives in `content/portfolio.json`. After editing project text, media, categories, or artwork metadata, regenerate the pages:
+
+```powershell
+python scripts/build.py
+python scripts/check.py
+node --check script.js
+```
+
+Shared HTML structure is in `scripts/build.py`; styling and interaction code are in `style.css` and `script.js`. The generator uses only Python's standard library. Update the generator when changing common page markup so later builds preserve those edits.
+
+Work cards link to individual static pages under `projects/`. Categories filter the gallery and can be linked directly, for example `work.html?category=Compositing`. All portfolio content and navigation remain available without JavaScript. JavaScript enhances category filters, the keyboard-accessible image viewer, and video embeds.
+
+Existing MP4s play locally with native controls. Projects with no local video use the same YouTube sources as the Wix site; their players load after a click and need an internet connection. A Vimeo link preserves the original demo reel destination. Full-size artwork stays local; smaller previews keep galleries light. The résumé already in the repo is retained.
+
+Migration scope and original content references are recorded in `docs/migration.md`; downloaded asset origins are recorded in `docs/asset-sources.json`.

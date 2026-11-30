@@ -1,0 +1,699 @@
+{
+  "name": "Dhruv Ram",
+  "title": "VFX Generalist",
+  "email": "dhruvram.dr@gmail.com",
+  "resume": "20251229_DhruvRamResume.pdf",
+  "reel": {
+    "src": "videos/20250524_DemoReel.mp4",
+    "poster": "images/posters/demo-reel.jpg",
+    "original": "https://vimeo.com/1070919905"
+  },
+  "projects": [
+    {
+      "slug": "soloists-symphony",
+      "title": "Soloist’s Symphony",
+      "categories": [
+        "Modeling",
+        "Programming"
+      ],
+      "summary": "An original composition becomes a concert of self-playing instruments and colorful, audio-driven particles. A senior project created in Houdini.",
+      "poster": "images/posters/soloists-symphony.jpg",
+      "media": [
+        {
+          "type": "video",
+          "src": "videos/SoloistsSymphony.mp4",
+          "poster": "images/posters/soloists-symphony.jpg",
+          "caption": "Final render",
+          "original": "https://youtu.be/CeVTZ5oUdf8"
+        }
+      ],
+      "year": "2025",
+      "tools": [
+        "Houdini",
+        "CHOPs",
+        "VEX",
+        "Solaris / USD",
+        "Karma XPU"
+      ],
+      "role": "Music, modeling, procedural textures, animation, lighting & rendering",
+      "sections": [
+        {
+          "title": "From music to motion",
+          "text": "I composed the music, then used Houdini’s CHOPs to turn the audio into instrument animation and particle motion. Each instrument has its own color and movement: flowing trails for the guitars and bass, and circular shockwaves for the tabla. The camera follows whichever instruments are playing, giving the piece the rhythm of a live concert."
+        },
+        {
+          "title": "Building the performance",
+          "text": "I modeled and textured the instruments, amplifiers, bandshell, and seating, using VEX for procedural textures. Animated guitar strings and synthesizer keys bring the performance to life. A heightfield landscape, scattered trees and grass, volumetric stage lights, and a varied audience complete the setting."
+        },
+        {
+          "title": "Making the scene renderable",
+          "text": "As the scene grew, caching and USD became essential. I referenced reusable assets in Solaris and used instancing for the trees and grass to reduce loading and export times. Separate render layers, holdout mattes, and shadow passes made the scene manageable on the render farm; the final work included denoising and adjustments to lighting, textures, and camera angles."
+        }
+      ],
+      "credit": "Created with guidance and support from Professor Joe Pasquale.",
+      "processImages": [
+        {
+          "src": "images/migrated/symphony-instruments.png",
+          "caption": "Instrument modeling and procedural materials",
+          "width": 1489,
+          "height": 990,
+          "preview": "images/media-previews/symphony-instruments.webp"
+        },
+        {
+          "src": "images/migrated/symphony-lighting.png",
+          "caption": "Stage lighting and environment development",
+          "width": 1652,
+          "height": 893,
+          "preview": "images/media-previews/symphony-lighting.webp"
+        }
+      ]
+    },
+    {
+      "slug": "kosmos",
+      "title": "Kosmos",
+      "categories": [
+        "Programming"
+      ],
+      "summary": "A custom Rubik’s Cube tool, presented through a final render, solving demonstration, and aesthetics demonstration.",
+      "poster": "images/posters/kosmos.jpg",
+      "media": [
+        {
+          "type": "youtube",
+          "id": "UdQY86jYlS0",
+          "caption": "Final render",
+          "poster": "images/posters/kosmos.jpg"
+        },
+        {
+          "type": "youtube",
+          "id": "qG7SDaOJ0kc",
+          "caption": "Solving demo",
+          "poster": "images/posters/kosmos-qG7SDaOJ0kc.jpg"
+        },
+        {
+          "type": "youtube",
+          "id": "N9yjy2ASFFo",
+          "caption": "Aesthetics demo",
+          "poster": "images/posters/kosmos-N9yjy2ASFFo.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "cereal-bar",
+      "title": "Cereal Bar",
+      "categories": [
+        "Modeling"
+      ],
+      "summary": "A modeled scene presented alongside the original reference.",
+      "poster": "images/posters/cereal-bar.jpg",
+      "media": [
+        {
+          "type": "video",
+          "src": "videos/CerealBar.mp4",
+          "poster": "images/posters/cereal-bar.jpg",
+          "caption": "Final render",
+          "original": "https://youtu.be/fx-GkA8CVTM"
+        },
+        {
+          "type": "image",
+          "src": "images/CerealBar_Ref.jpg",
+          "caption": "Reference image",
+          "width": 1300,
+          "height": 956,
+          "preview": "images/media-previews/CerealBar_Ref.webp"
+        }
+      ]
+    },
+    {
+      "slug": "cereal-bar-path-tracer",
+      "title": "Cereal Bar / Path Tracer",
+      "categories": [
+        "Programming"
+      ],
+      "summary": "The Cereal Bar scene rendered with my custom path tracer, with warm and cool lighting variations.",
+      "poster": "images/media-previews/path-tracer-warm.webp",
+      "media": [
+        {
+          "type": "image",
+          "src": "images/migrated/path-tracer-warm.png",
+          "caption": "Warm render",
+          "width": 1920,
+          "height": 1080,
+          "preview": "images/media-previews/path-tracer-warm.webp"
+        },
+        {
+          "type": "image",
+          "src": "images/migrated/path-tracer-cool.png",
+          "caption": "Cool render",
+          "width": 1920,
+          "height": 1080,
+          "preview": "images/media-previews/path-tracer-cool.webp"
+        }
+      ],
+      "links": [
+        {
+          "label": "View source on GitHub",
+          "url": "https://github.com/DHRRAM/RayTracer"
+        }
+      ]
+    },
+    {
+      "slug": "tea-time",
+      "title": "Tea Time",
+      "categories": [
+        "Modeling"
+      ],
+      "summary": "A still-life scene based on an AI-generated reference image.",
+      "poster": "images/posters/tea-time.jpg",
+      "media": [
+        {
+          "type": "youtube",
+          "id": "8oSXx6PNBE8",
+          "caption": "Final render",
+          "poster": "images/posters/tea-time.jpg"
+        },
+        {
+          "type": "image",
+          "src": "images/migrated/tea-time-reference.png",
+          "caption": "AI-generated reference image",
+          "width": 1190,
+          "height": 1560,
+          "preview": "images/media-previews/tea-time-reference.webp"
+        }
+      ]
+    },
+    {
+      "slug": "santas-desk",
+      "title": "Santa’s Desk",
+      "categories": [
+        "Modeling"
+      ],
+      "summary": "A still-life scene based on an AI-generated reference image.",
+      "poster": "images/posters/santas-desk.jpg",
+      "media": [
+        {
+          "type": "video",
+          "src": "videos/SantasDesk.mp4",
+          "poster": "images/posters/santas-desk.jpg",
+          "caption": "Final render",
+          "original": "https://youtu.be/n1sH32eLqow"
+        },
+        {
+          "type": "image",
+          "src": "images/SantasDesk_Ref.jpg",
+          "caption": "AI-generated reference image",
+          "width": 1408,
+          "height": 768,
+          "preview": "images/media-previews/SantasDesk_Ref.webp"
+        }
+      ]
+    },
+    {
+      "slug": "storm-battle",
+      "title": "Storm Battle",
+      "categories": [
+        "Compositing"
+      ],
+      "summary": "A compositing piece with the final shot and a breakdown of the work.",
+      "poster": "images/posters/storm-battle.jpg",
+      "media": [
+        {
+          "type": "video",
+          "src": "videos/StormBattle.mp4",
+          "poster": "images/posters/storm-battle.jpg",
+          "caption": "Final render + breakdown",
+          "original": "https://youtu.be/xkJfIav_VME"
+        }
+      ]
+    },
+    {
+      "slug": "day-100-shot-1",
+      "title": "Day 100 / Shot 1",
+      "categories": [
+        "Compositing"
+      ],
+      "summary": "The first Day 100 shot, presented with its compositing breakdown.",
+      "poster": "images/posters/day-100-shot-1.jpg",
+      "media": [
+        {
+          "type": "video",
+          "src": "videos/Day100_Shot1.mp4",
+          "poster": "images/posters/day-100-shot-1.jpg",
+          "caption": "Final render + breakdown",
+          "original": "https://youtu.be/tQblRZQVMmg"
+        }
+      ]
+    },
+    {
+      "slug": "day-100-shot-34",
+      "title": "Day 100 / Shot 34",
+      "categories": [
+        "Compositing"
+      ],
+      "summary": "A second Day 100 shot, presented with its compositing breakdown.",
+      "poster": "images/posters/day-100-shot-34.jpg",
+      "media": [
+        {
+          "type": "video",
+          "src": "videos/Day100_Shot34.mp4",
+          "poster": "images/posters/day-100-shot-34.jpg",
+          "caption": "Final render + breakdown",
+          "original": "https://youtu.be/igxvUB4djOE"
+        }
+      ]
+    },
+    {
+      "slug": "infinite-journeys",
+      "title": "Infinite Journeys / Beobrosz",
+      "categories": [
+        "Modeling"
+      ],
+      "summary": "Beobrosz the Goblin, created for the Infinite Journeys 3D Challenge and presented with the concept art.",
+      "poster": "images/posters/infinite-journeys.jpg",
+      "media": [
+        {
+          "type": "video",
+          "src": "videos/InfiniteJourneys3DChallenge_BeobroszTheGoblin.mp4",
+          "poster": "images/posters/infinite-journeys.jpg",
+          "caption": "Final render",
+          "original": "https://youtu.be/hGZSsXZ4LOg"
+        },
+        {
+          "type": "image",
+          "src": "images/BeabroszTheGoblin_Ref.png",
+          "caption": "Concept art",
+          "width": 1501,
+          "height": 1006,
+          "preview": "images/media-previews/BeabroszTheGoblin_Ref.webp"
+        }
+      ]
+    },
+    {
+      "slug": "miebely-rail-hub",
+      "title": "Miebely Rail Hub",
+      "categories": [
+        "Modeling"
+      ],
+      "summary": "A marble run recreation, presented alongside its reference.",
+      "poster": "images/posters/miebely-rail-hub.jpg",
+      "media": [
+        {
+          "type": "video",
+          "src": "videos/MiebelyRailHub.mp4",
+          "poster": "images/posters/miebely-rail-hub.jpg",
+          "caption": "Final render",
+          "original": "https://youtu.be/lsW265ZlZsA"
+        },
+        {
+          "type": "image",
+          "src": "images/MiebelyRailHub_Ref.webp",
+          "caption": "Reference image",
+          "width": 2000,
+          "height": 2000,
+          "preview": "images/media-previews/MiebelyRailHub_Ref.webp"
+        }
+      ]
+    },
+    {
+      "slug": "factory-flow-to-fortune",
+      "title": "Factory Flow to Fortune",
+      "categories": [
+        "Programming"
+      ],
+      "summary": "An interactive mixed-model assembly line simulation. My work included the overall page and UI design, Schedule and Efficiency tabs, Overview tab design, and workflow management.",
+      "poster": "images/posters/factory-flow-to-fortune.jpg",
+      "media": [
+        {
+          "type": "video",
+          "src": "videos/FactoryFlowToFortune_Mixed-ModelAssemblyLineSimulation.mp4",
+          "poster": "images/posters/factory-flow-to-fortune.jpg",
+          "caption": "Final render",
+          "original": "https://youtu.be/hcE-uO0LTWs"
+        }
+      ],
+      "links": [
+        {
+          "label": "Explore the website",
+          "url": "https://dataviscourse2025.github.io/final-project-factoryflow/"
+        },
+        {
+          "label": "View source on GitHub",
+          "url": "https://github.com/dataviscourse2025/final-project-factoryflow"
+        }
+      ]
+    },
+    {
+      "slug": "terrarium",
+      "title": "Terrarium",
+      "categories": [
+        "Programming"
+      ],
+      "summary": "A procedural terrarium, presented with the final render and a breakdown.",
+      "poster": "images/posters/terrarium.jpg",
+      "media": [
+        {
+          "type": "video",
+          "src": "videos/Terrarium.mp4",
+          "poster": "images/posters/terrarium.jpg",
+          "caption": "Final render + breakdown",
+          "original": "https://youtu.be/YbxrqDspGZk"
+        }
+      ]
+    },
+    {
+      "slug": "saltbox-cabin",
+      "title": "Saltbox Cabin",
+      "categories": [
+        "Modeling",
+        "Programming"
+      ],
+      "summary": "A procedural cabin model, presented alongside the original reference.",
+      "poster": "images/posters/saltbox-cabin.jpg",
+      "media": [
+        {
+          "type": "video",
+          "src": "videos/SaltboxCabin_ProceduralModel.mp4",
+          "poster": "images/posters/saltbox-cabin.jpg",
+          "caption": "Final render",
+          "original": "https://youtu.be/RnLnLM__KeE"
+        },
+        {
+          "type": "image",
+          "src": "images/SaltboxCabin_Ref.jpg",
+          "caption": "Reference image",
+          "width": 2541,
+          "height": 2020,
+          "preview": "images/media-previews/SaltboxCabin_Ref.webp"
+        }
+      ]
+    },
+    {
+      "slug": "the-siege",
+      "title": "The Siege",
+      "categories": [
+        "Compositing"
+      ],
+      "summary": "A 2.5D matte painting, presented with the final shot and a breakdown.",
+      "poster": "images/posters/the-siege.jpg",
+      "media": [
+        {
+          "type": "video",
+          "src": "videos/The Siege_2.5DMattePainting.mp4",
+          "poster": "images/posters/the-siege.jpg",
+          "caption": "Final render + breakdown",
+          "original": "https://youtu.be/qTwI_V14Wbw"
+        }
+      ]
+    },
+    {
+      "slug": "shawshank-redemption",
+      "title": "The Shawshank Redemption",
+      "categories": [
+        "Modeling"
+      ],
+      "summary": "A scene recreation, presented alongside the original film reference.",
+      "poster": "images/posters/shawshank-redemption.jpg",
+      "media": [
+        {
+          "type": "video",
+          "src": "videos/ShawshankRedemptionShot.mp4",
+          "poster": "images/posters/shawshank-redemption.jpg",
+          "caption": "Final render",
+          "original": "https://youtu.be/zeQh86i9-Dc"
+        },
+        {
+          "type": "image",
+          "src": "images/ShawshankRedemptionShot_Ref.jpg",
+          "caption": "Film reference",
+          "width": 1280,
+          "height": 720,
+          "preview": "images/media-previews/ShawshankRedemptionShot_Ref.webp"
+        }
+      ]
+    },
+    {
+      "slug": "premier-ball",
+      "title": "Premier Ball",
+      "categories": [
+        "Modeling"
+      ],
+      "summary": "A match-to-live-in-motion project featuring a Premier Ball.",
+      "poster": "images/posters/premier-ball.jpg",
+      "media": [
+        {
+          "type": "youtube",
+          "id": "K8RHhbeZUf4",
+          "caption": "Final render",
+          "poster": "images/posters/premier-ball.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "tarantula-on-the-prowl",
+      "title": "Tarantula on the Prowl",
+      "categories": [
+        "Compositing"
+      ],
+      "summary": "A compositing piece with the final shot and a breakdown.",
+      "poster": "images/posters/tarantula-on-the-prowl.jpg",
+      "media": [
+        {
+          "type": "youtube",
+          "id": "n6H37Om9Ygk",
+          "caption": "Final render + breakdown",
+          "poster": "images/posters/tarantula-on-the-prowl.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "jailer-truck-flip",
+      "title": "Jailer / Truck Flip",
+      "categories": [
+        "Virtual Production"
+      ],
+      "summary": "A recreation of the truck flip from Jailer (2023), from storyboard and animatic to rough and final renders.",
+      "poster": "images/posters/jailer-truck-flip.jpg",
+      "media": [
+        {
+          "type": "youtube",
+          "id": "GCM1FSOjIU8",
+          "caption": "Final render",
+          "poster": "images/posters/jailer-truck-flip.jpg"
+        },
+        {
+          "type": "image",
+          "src": "images/migrated/jailer-storyboard.jpg",
+          "caption": "Storyboard",
+          "width": 1920,
+          "height": 1920,
+          "preview": "images/media-previews/jailer-storyboard.webp"
+        },
+        {
+          "type": "youtube",
+          "id": "ptFrNiPdwzI",
+          "caption": "Animatic",
+          "poster": "images/posters/jailer-truck-flip-ptFrNiPdwzI.jpg"
+        },
+        {
+          "type": "youtube",
+          "id": "CRNKE4eTUjA",
+          "caption": "Rough render",
+          "poster": "images/posters/jailer-truck-flip-CRNKE4eTUjA.jpg"
+        }
+      ]
+    }
+  ],
+  "artworks": [
+    {
+      "slug": "nature-of-man",
+      "title": "Nature of Man",
+      "category": "Traditional",
+      "medium": "Acrylic paint on canvas",
+      "dimensions": "16 × 20 in",
+      "src": "images/Nature of Man - 10-6-2021.jpg",
+      "thumbnail": "images/art-thumbnails/nature-of-man.webp",
+      "width": 2224,
+      "height": 3096
+    },
+    {
+      "slug": "3-colors",
+      "title": "3 Colors",
+      "category": "Traditional",
+      "medium": "Acrylic paint on canvas",
+      "dimensions": "16 × 20 in",
+      "src": "images/3 Colors - 11-24-2021.jpg",
+      "thumbnail": "images/art-thumbnails/3-colors.webp",
+      "width": 2252,
+      "height": 2854
+    },
+    {
+      "slug": "ghost-armor",
+      "title": "Ghost Armor",
+      "category": "Traditional",
+      "medium": "Ink on paper",
+      "dimensions": "8 × 10 in",
+      "src": "images/Ghost Armor - 10-11-2021.jpg",
+      "thumbnail": "images/art-thumbnails/ghost-armor.webp",
+      "width": 1776,
+      "height": 2641
+    },
+    {
+      "slug": "rockstar-still-life",
+      "title": "Rockstar Still Life",
+      "category": "Traditional",
+      "medium": "Charcoal on paper",
+      "dimensions": "15 × 20 in",
+      "src": "images/RockstarStillLife.jpg",
+      "thumbnail": "images/art-thumbnails/rockstar-still-life.webp",
+      "width": 2232,
+      "height": 1723
+    },
+    {
+      "slug": "bones-and-bloom",
+      "title": "Bones and Bloom",
+      "category": "Traditional",
+      "medium": "Pastel on paper",
+      "dimensions": "15 × 20 in",
+      "src": "images/migrated/bones-and-bloom.jpg",
+      "thumbnail": "images/art-thumbnails/bones-and-bloom.webp",
+      "width": 1941,
+      "height": 1422
+    },
+    {
+      "slug": "donut-pillow",
+      "title": "Donut Pillow",
+      "category": "Traditional",
+      "medium": "Charcoal on paper",
+      "dimensions": "22 × 30 in",
+      "src": "images/DonutPillow.jpg",
+      "thumbnail": "images/art-thumbnails/donut-pillow.webp",
+      "width": 2880,
+      "height": 2079
+    },
+    {
+      "slug": "junkyard-party",
+      "title": "Junkyard Party",
+      "category": "Traditional",
+      "medium": "Charcoal on paper",
+      "dimensions": "18 × 24 in",
+      "src": "images/Junkyard Party - 10-29-2021.jpg",
+      "thumbnail": "images/art-thumbnails/junkyard-party.webp",
+      "width": 2580,
+      "height": 1960
+    },
+    {
+      "slug": "the-great-divide",
+      "title": "The Great Divide",
+      "category": "Traditional",
+      "medium": "Ink on paper",
+      "dimensions": "8 × 10 in",
+      "src": "images/The Great Divide - 11-30-2021.jpg",
+      "thumbnail": "images/art-thumbnails/the-great-divide.webp",
+      "width": 2740,
+      "height": 1824
+    },
+    {
+      "slug": "iris-pandemonium",
+      "title": "Iris’ Pandemonium",
+      "category": "Traditional",
+      "medium": "Watercolor marker on paper",
+      "dimensions": "12.25 × 15 in",
+      "src": "images/Iris_ Pandemonium - 2-25-2020.jpg",
+      "thumbnail": "images/art-thumbnails/iris-pandemonium.webp",
+      "width": 2372,
+      "height": 1884
+    },
+    {
+      "slug": "eve",
+      "title": "Eve",
+      "category": "Traditional",
+      "medium": "Copic markers on foamboard",
+      "dimensions": "20 × 30 in",
+      "src": "images/Eve - 5-25-2021.jpg",
+      "thumbnail": "images/art-thumbnails/eve.webp",
+      "width": 3052,
+      "height": 2056
+    },
+    {
+      "slug": "rude-awakening",
+      "title": "Rude Awakening",
+      "category": "Traditional",
+      "medium": "Charcoal on paper",
+      "dimensions": "18 × 24 in",
+      "src": "images/RudeAwakening.jpg",
+      "thumbnail": "images/art-thumbnails/rude-awakening.webp",
+      "width": 1960,
+      "height": 2686
+    },
+    {
+      "slug": "illusion-of-omniscience",
+      "title": "The Illusion of Omniscience",
+      "category": "Traditional",
+      "medium": "Pen and acrylic paint on trifold",
+      "dimensions": "Doors: 10 × 28 in · Middle: 20 × 28 in",
+      "src": "images/1-31-2022 - Illusion of Omniscience.jpg",
+      "thumbnail": "images/art-thumbnails/illusion-of-omniscience.webp",
+      "width": 2332,
+      "height": 2181
+    },
+    {
+      "slug": "spider-man-vs-miles-morales",
+      "title": "Spider-Man vs Miles Morales",
+      "category": "Digital",
+      "medium": "Digital painting",
+      "dimensions": "18 × 24 in",
+      "src": "images/migrated/spider-man-vs-miles-morales.png",
+      "thumbnail": "images/art-thumbnails/spider-man-vs-miles-morales.webp",
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "slug": "appa",
+      "title": "Appa",
+      "category": "Digital",
+      "medium": "Digital painting",
+      "dimensions": "12 × 16 in",
+      "src": "images/migrated/appa.png",
+      "thumbnail": "images/art-thumbnails/appa.webp",
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "slug": "elevator-monster",
+      "title": "Elevator Monster",
+      "category": "Digital",
+      "medium": "Digital painting",
+      "dimensions": "18 × 24 in",
+      "src": "images/migrated/elevator-monster.jpg",
+      "thumbnail": "images/art-thumbnails/elevator-monster.webp",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "slug": "amma-appa-anniversary",
+      "title": "Amma Appa Anniversary",
+      "category": "Digital",
+      "medium": "Digital painting",
+      "dimensions": "20 × 30 in",
+      "src": "images/migrated/amma-appa-anniversary.png",
+      "thumbnail": "images/art-thumbnails/amma-appa-anniversary.webp",
+      "width": 3960,
+      "height": 2640
+    },
+    {
+      "slug": "hydra",
+      "title": "Hydra",
+      "category": "Digital",
+      "medium": "Printmaking and digital collage",
+      "dimensions": "",
+      "src": "images/migrated/hydra.jpg",
+      "thumbnail": "images/art-thumbnails/hydra.webp",
+      "width": 5000,
+      "height": 5000
+    }
+  ],
+  "animation": {
+    "title": "The Hero",
+    "id": "KnUcMOtQ4sc",
+    "poster": "images/posters/the-hero.jpg"
+  }
+}

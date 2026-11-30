@@ -1,67 +1,147 @@
-// Portfolio Website JavaScript
-// Add smooth scrolling and interactive behaviors
+/* Progressive enhancements. Content and project links work without JavaScript. */
+(() => {
+  const gallery = document.querySelector("[data-gallery]");
+  if (gallery) {
+    const filters = gallery.querySelector(".filters");
+    const buttons = [...filters.querySelectorAll("[data-filter]")];
+    const cards = [...gallery.querySelectorAll("[data-category]")];
+    const counter = gallery.querySelector(".result-count");
 
-document.addEventListener('DOMContentLoaded', function() {
-  // Smooth scroll for navigation links
-  const navTabs = document.querySelectorAll('.nav-tab');
-  
-  navTabs.forEach(tab => {
-    tab.addEventListener('click', function(e) {
-      // Remove active class from all tabs
-      navTabs.forEach(t => t.classList.remove('active'));
-      // Add active class to clicked tab
-      this.classList.add('active');
+    function filter(category, updateUrl = true) {
+      const selected = buttons.some(
+        (button) => button.dataset.filter === category,
+      )
+        ? category
+        : "All";
+      buttons.forEach((button) =>
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.filter === selected),
+        ),
+      );
+      let count = 0;
+      cards.forEach((card) => {
+        card.hidden =
+          selected !== "All" &&
+          !card.dataset.category.split("|").includes(selected);
+        if (!card.hidden) count++;
+      });
+      const noun = gallery.dataset.gallery === "work" ? "project" : "work";
+      counter.textContent = `${count} ${noun}${count === 1 ? "" : "s"}`;
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        if (selected === "All") url.searchParams.delete("category");
+        else url.searchParams.set("category", selected);
+        history.replaceState(null, "", url);
+      }
+    }
+
+    filters.hidden = false;
+    buttons.forEach((button) =>
+      button.addEventListener("click", () => filter(button.dataset.filter)),
+    );
+    filter(
+      new URLSearchParams(location.search).get("category") || "All",
+      false,
+    );
+    window.addEventListener("popstate", () =>
+      filter(
+        new URLSearchParams(location.search).get("category") || "All",
+        false,
+      ),
+    );
+  }
+
+  // Only load the third-party player after the visitor requests it.
+  document.querySelectorAll("[data-youtube]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey ||
+        event.button !== 0
+      )
+        return;
+      event.preventDefault();
+      const frame = document.createElement("iframe");
+      frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(link.dataset.youtube)}?autoplay=1&rel=0`;
+      frame.title = link.dataset.title;
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.setAttribute("tabindex", "0");
+      link.replaceWith(frame);
+      frame.focus();
     });
   });
 
-  // Add video player controls enhancement
-  const video = document.querySelector('.demo-reel');
-  if (video) {
-    video.addEventListener('loadedmetadata', function() {
-      console.log('Demo reel loaded successfully');
+  const dialog = document.querySelector(".lightbox");
+  if (dialog && typeof dialog.showModal === "function") {
+    const image = dialog.querySelector(".lightbox-image");
+    const caption = dialog.querySelector("figcaption");
+    const original = dialog.querySelector(".lightbox-original");
+    const previous = dialog.querySelector(".lightbox-prev");
+    const next = dialog.querySelector(".lightbox-next");
+    let items = [];
+    let index = 0;
+    let opener;
+
+    function display(position) {
+      index = (position + items.length) % items.length;
+      const item = items[index];
+      image.src = item.href;
+      image.alt = item.querySelector("img").alt;
+      caption.textContent = item.dataset.caption || image.alt;
+      original.href = item.href;
+      previous.hidden = next.hidden = items.length < 2;
+    }
+
+    document.querySelectorAll("[data-lightbox]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (
+          event.ctrlKey ||
+          event.metaKey ||
+          event.shiftKey ||
+          event.altKey ||
+          event.button !== 0
+        )
+          return;
+        event.preventDefault();
+        items = [...document.querySelectorAll("[data-lightbox]")].filter(
+          (item) => !item.closest("[hidden]"),
+        );
+        opener = link;
+        display(items.indexOf(link));
+        dialog.showModal();
+        document.body.classList.add("viewer-open");
+      });
     });
-
-    video.addEventListener('error', function() {
-      console.log('Error loading demo reel video');
-    });
-  }
-
-  // Add hover effect to logo
-  const logo = document.querySelector('.logo');
-  if (logo) {
-    logo.addEventListener('error', function() {
-      // If logo image fails to load, hide it gracefully
-      this.style.display = 'none';
-    });
-  }
-
-  // Smooth fade-in animations
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  };
-
-  const observer = new IntersectionObserver(function(entries) {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
+    dialog
+      .querySelector(".lightbox-close")
+      .addEventListener("click", () => dialog.close());
+    previous.addEventListener("click", () => display(index - 1));
+    next.addEventListener("click", () => display(index + 1));
+    dialog.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        display(index + (event.key === "ArrowLeft" ? -1 : 1));
       }
     });
-  }, observerOptions);
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+      document.body.classList.remove("viewer-open");
+      if (opener) opener.focus();
+    });
+  }
 
-  // Observe elements for animation
-  const animatedElements = document.querySelectorAll('.hero-section, .video-container, .footer-buttons');
-  animatedElements.forEach(el => observer.observe(el));
-});
-
-// Add parallax effect on scroll (optional)
-window.addEventListener('scroll', function() {
-  const scrolled = window.pageYOffset;
-  const parallaxElements = document.querySelectorAll('.hero-section');
-  
-  parallaxElements.forEach(element => {
-    const speed = 0.5;
-    element.style.transform = `translateY(${scrolled * speed}px)`;
+  document.querySelectorAll("video").forEach((video) => {
+    video.addEventListener("play", () => {
+      document.querySelectorAll("video").forEach((other) => {
+        if (other !== video) other.pause();
+      });
+    });
   });
-});
+})();
