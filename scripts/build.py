@@ -67,8 +67,9 @@ def project_card(project, prefix=''):
     </article>'''
 
 
-def video_embed(video_id, caption, poster, prefix=''):
-    return f'''<div class="embed-container"><a class="video-embed" data-youtube="{e(video_id)}" data-title="{e(caption)}" href="https://www.youtube.com/watch?v={e(video_id)}" target="_blank" rel="noopener" aria-label="Play {e(caption)}">
+def video_embed(video_id, caption, poster, prefix='', provider='youtube'):
+    watch_url = f'https://vimeo.com/{video_id}' if provider == 'vimeo' else f'https://www.youtube.com/watch?v={video_id}'
+    return f'''<div class="embed-container"><a class="video-embed" data-{provider}="{e(video_id)}" data-title="{e(caption)}" href="{e(watch_url)}" target="_blank" rel="noopener" aria-label="Play {e(caption)}">
       <img src="{asset(poster, prefix)}" alt="" width="1280" height="720" loading="lazy">
       <span class="play-button" aria-hidden="true">▶</span><span class="embed-label">Play {e(caption)} <span aria-hidden="true">↗</span></span>
     </a></div>'''
@@ -83,14 +84,18 @@ def media_item(media, project, prefix='../'):
           <source src="{asset(media['src'], prefix)}" type="{mime_type}">
           <a href="{asset(media['src'], prefix)}">Download the video</a>
         </video>'''
-    elif media['type'] == 'youtube':
-        content = video_embed(media['id'], f"{project['title']} — {media['caption']}", media.get('poster', project['poster']), prefix)
+    elif media['type'] in ('youtube', 'vimeo'):
+        content = video_embed(media['id'], f"{project['title']} — {media['caption']}", media.get('poster', project['poster']), prefix, provider=media['type'])
     else:
         dimensions = f' width="{media["width"]}" height="{media["height"]}"' if media.get('width') else ''
         content = f'<a href="{asset(media["src"], prefix)}" data-lightbox data-caption="{caption}"><img class="detail-image" src="{asset(media.get("preview", media["src"]), prefix)}" alt="{e(project["title"])} — {caption}"{dimensions} loading="lazy" decoding="async"></a>'
-    original = media.get('original')
-    external = f' <a href="{e(original)}" target="_blank" rel="noopener">Watch on YouTube ↗</a>' if original else ''
-    if is_mov:
+    original = f'https://vimeo.com/{media["id"]}' if media['type'] == 'vimeo' else media.get('original')
+    watch_label = 'Watch on Vimeo' if media['type'] == 'vimeo' else 'Watch on YouTube'
+    external = f' <a href="{e(original)}" target="_blank" rel="noopener">{watch_label} ↗</a>' if original else ''
+    download = media.get('download')
+    if download:
+        external += f' <a href="{asset(download["url"], prefix)}" download>{e(download["label"])}</a>'
+    elif is_mov:
         external += f' <a href="{asset(media["src"], prefix)}" download>Download original MOV</a>'
     return f'<figure class="media-item">{content}<figcaption>{caption}{external}</figcaption></figure>'
 

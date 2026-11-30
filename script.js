@@ -53,7 +53,7 @@
   }
 
   // Only load the third-party player after the visitor requests it.
-  document.querySelectorAll("[data-youtube]").forEach((link) => {
+  document.querySelectorAll("[data-youtube], [data-vimeo]").forEach((link) => {
     link.addEventListener("click", (event) => {
       if (
         event.ctrlKey ||
@@ -65,7 +65,9 @@
         return;
       event.preventDefault();
       const frame = document.createElement("iframe");
-      frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(link.dataset.youtube)}?autoplay=1&rel=0`;
+      frame.src = link.dataset.vimeo
+        ? `https://player.vimeo.com/video/${encodeURIComponent(link.dataset.vimeo)}?autoplay=1&dnt=1&quality=4k`
+        : `https://www.youtube-nocookie.com/embed/${encodeURIComponent(link.dataset.youtube)}?autoplay=1&rel=0`;
       frame.title = link.dataset.title;
       frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       frame.allowFullscreen = true;

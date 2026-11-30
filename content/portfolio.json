@@ -19,10 +19,14 @@
       "poster": "images/posters/adishesha.jpg",
       "media": [
         {
-          "type": "video",
-          "src": "https://github.com/DHRRAM/dhrram.github.io/releases/download/adishesha-1440p/Adishesha.mov",
+          "type": "vimeo",
+          "id": "1251497728",
           "poster": "images/posters/adishesha.jpg",
-          "caption": "Final render"
+          "caption": "Final render",
+          "download": {
+            "url": "https://github.com/DHRRAM/dhrram.github.io/releases/download/adishesha-1440p/Adishesha.mov",
+            "label": "Download 1440p MOV"
+          }
         }
       ],
       "tools": [
