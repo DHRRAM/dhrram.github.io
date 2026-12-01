@@ -20,7 +20,7 @@ Shared HTML structure is in `scripts/build.py`; styling and interaction code are
 
 Work cards link to individual static pages under `projects/`. Categories filter the gallery and can be linked directly, for example `work.html?category=Compositing`. All portfolio content and navigation remain available without JavaScript. JavaScript enhances category filters, the keyboard-accessible image viewer, and video embeds.
 
-Existing MP4s play locally with native controls. Projects with no local video use YouTube or Vimeo embeds; their players load after a click and need an internet connection. Vimeo embeds default to 4K when that quality is available. A Vimeo link preserves the original demo reel destination. Full-size artwork stays local; smaller previews keep galleries light. The résumé already in the repo is retained.
+Existing MP4s play locally with native controls. Projects with no local video use YouTube or Vimeo embeds; their players load after a click and need an internet connection. Vimeo embeds loop and default to 4K when that quality is available. A Vimeo link preserves the original demo reel destination. Full-size artwork stays local; smaller previews keep galleries light. The résumé already in the repo is retained.
 
 The site deploys through GitHub Pages from the root of `main` after changes are committed and pushed. Replacing a file on your computer does not update the published site automatically.
 
