@@ -16,12 +16,12 @@
         "Programming"
       ],
       "summary": "A journey through a teapot’s spout into a seemingly endless world of glowing shapes, colorful glass, and repeating patterns. Created with Adishesha, my custom renderer.",
-      "poster": "images/posters/adishesha.jpg",
+      "poster": "images/Adishesha_thumbnail.jpg",
       "media": [
         {
           "type": "vimeo",
           "id": "1251497728",
-          "poster": "images/posters/adishesha.jpg",
+          "poster": "images/Adishesha_thumbnail.jpg",
           "caption": "Final render",
           "download": {
             "url": "https://github.com/DHRRAM/dhrram.github.io/releases/download/adishesha-1440p/Adishesha.mov",
@@ -30,10 +30,10 @@
         },
         {
           "type": "image",
-          "src": "images/Screenshot 2026-11-30 164514.png",
+          "src": "images/Adishesha_thumbnail.jpg",
           "caption": "Kitchen scene",
-          "width": 1441,
-          "height": 810
+          "width": 288,
+          "height": 162
         }
       ],
       "tools": [
