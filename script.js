@@ -1,5 +1,40 @@
 /* Progressive enhancements. Content and project links work without JavaScript. */
 (() => {
+  // Shared contact links follow the JSON without rebuilding the static pages.
+  const siteRoot = new URL(".", document.currentScript.src);
+  async function refreshPortfolioLinks() {
+    try {
+      const response = await fetch(new URL("content/portfolio.json", siteRoot), {
+        cache: "no-cache",
+      });
+      if (!response.ok)
+        throw new Error(`Portfolio request failed: ${response.status}`);
+      const { email, resume } = await response.json();
+      if (
+        typeof email !== "string" ||
+        !email.trim() ||
+        typeof resume !== "string" ||
+        !resume.trim()
+      )
+        throw new Error("Portfolio email and resume must be nonempty strings.");
+
+      const resumeUrl = new URL(resume, siteRoot).href;
+      document.querySelectorAll("[data-portfolio-email]").forEach((link) => {
+        link.href = `mailto:${email}`;
+      });
+      document.querySelectorAll("[data-portfolio-email-text]").forEach((label) => {
+        label.textContent = email;
+      });
+      document.querySelectorAll("[data-portfolio-resume]").forEach((link) => {
+        link.href = resumeUrl;
+      });
+    } catch (error) {
+      // Keep the generated links usable if the JSON cannot be loaded.
+      console.warn("Could not refresh portfolio contact links.", error);
+    }
+  }
+  refreshPortfolioLinks();
+
   const gallery = document.querySelector("[data-gallery]");
   if (gallery) {
     const filters = gallery.querySelector(".filters");

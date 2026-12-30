@@ -49,8 +49,8 @@ def shell(title, description, body, active, prefix=''):
   </header>
   {body}
   <footer class="site-footer wrap">
-    <div><span class="eyebrow">Get in touch</span><a class="contact-link" href="mailto:{DATA['email']}">{DATA['email']} <span aria-hidden="true">↗</span></a></div>
-    <div class="footer-links"><a href="{asset(DATA['resume'], prefix)}" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span><span class="sr-only"> (PDF, opens in a new tab)</span></a><a href="#top">Back to top ↑</a></div>
+    <div><span class="eyebrow">Get in touch</span><a class="contact-link" data-portfolio-email href="mailto:{e(DATA['email'])}"><span data-portfolio-email-text>{e(DATA['email'])}</span> <span aria-hidden="true">↗</span></a></div>
+    <div class="footer-links"><a data-portfolio-resume href="{asset(DATA['resume'], prefix)}" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span><span class="sr-only"> (PDF, opens in a new tab)</span></a><a href="#top">Back to top ↑</a></div>
   </footer>
 </body>
 </html>
@@ -178,7 +178,7 @@ def build_art():
 
 
 def build_about():
-    body = f'''<main id="main" class="wrap page-main about-main"><div class="page-intro"><p class="eyebrow">The artist behind the work</p><h1>About me</h1></div><div class="about-grid"><img class="portrait" src="images/migrated/portrait.jpg" alt="Dhruv Ram" width="800" height="800"><div class="about-copy"><h2>Hey, my name’s<br>Dhruv Ram.</h2><p>I’m a VFX Generalist with expertise in 3D modeling with SideFX Houdini and Autodesk Maya, and compositing with Foundry Nuke.</p><p>Having been classically trained in traditional media, I have a great eye for detail and a deep understanding of composition.</p><div class="about-tools"><span class="eyebrow">My toolkit</span><p>SideFX Houdini<br>Autodesk Maya<br>Foundry Nuke</p></div><div class="about-actions"><a class="button" href="mailto:{DATA['email']}">Get in touch ↗</a><a class="text-link" href="{asset(DATA['resume'])}" target="_blank" rel="noopener">View résumé (PDF) ↗</a></div></div></div></main>'''
+    body = f'''<main id="main" class="wrap page-main about-main"><div class="page-intro"><p class="eyebrow">The artist behind the work</p><h1>About me</h1></div><div class="about-grid"><img class="portrait" src="images/migrated/portrait.jpg" alt="Dhruv Ram" width="800" height="800"><div class="about-copy"><h2>Hey, my name’s<br>Dhruv Ram.</h2><p>I’m a VFX Generalist with expertise in 3D modeling with SideFX Houdini and Autodesk Maya, and compositing with Foundry Nuke.</p><p>Having been classically trained in traditional media, I have a great eye for detail and a deep understanding of composition.</p><div class="about-tools"><span class="eyebrow">My toolkit</span><p>SideFX Houdini<br>Autodesk Maya<br>Foundry Nuke</p></div><div class="about-actions"><a class="button" data-portfolio-email href="mailto:{e(DATA['email'])}">Get in touch ↗</a><a class="text-link" data-portfolio-resume href="{asset(DATA['resume'])}" target="_blank" rel="noopener">View résumé (PDF) ↗</a></div></div></div></main>'''
     (ROOT / 'about.html').write_text(shell('About — Dhruv Ram', 'Dhruv Ram is a VFX Generalist specializing in Houdini and Maya modeling and Nuke compositing, with a background in traditional art.', body, 'about'), encoding='utf-8')
 
 

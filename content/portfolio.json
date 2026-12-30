@@ -27,7 +27,7 @@
             "url": "https://github.com/DHRRAM/dhrram.github.io/releases/download/adishesha-1440p/Adishesha.mov",
             "label": "Download 1440p MOV"
           }
-        },
+        }
       ],
       "tools": [
         "C++",

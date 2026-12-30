@@ -16,6 +16,10 @@ python scripts/check.py
 node --check script.js
 ```
 
+To replace the résumé, add the new PDF and change the top-level `resume` value in `content/portfolio.json` to its path relative to the site root (or an HTTPS URL). Change the top-level `email` value to update the contact address. Every page reads these values when it loads, including the footer and About-page links, so these edits do not require rebuilding or editing individual HTML files. Publish the updated JSON and PDF together. Local previews must use the HTTP server above so the browser can fetch the JSON.
+
+Generated HTML includes working contact links for visitors without JavaScript and if the JSON request fails. Run the build after changing `resume` or `email` to refresh those fallback links as well.
+
 Shared HTML structure is in `scripts/build.py`; styling and interaction code are in `style.css` and `script.js`. The generator uses only Python's standard library. Update the generator when changing common page markup so later builds preserve those edits.
 
 Work cards link to individual static pages under `projects/`. Categories filter the gallery and can be linked directly, for example `work.html?category=Compositing`. All portfolio content and navigation remain available without JavaScript. JavaScript enhances category filters, the keyboard-accessible image viewer, and video embeds.
