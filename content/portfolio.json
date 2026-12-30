@@ -2,7 +2,7 @@
   "name": "Dhruv Ram",
   "title": "VFX Generalist",
   "email": "dhruvram.dr@gmail.com",
-  "resume": "20251229_DhruvRamResume.pdf",
+  "resume": "20261230_DhruvRamResume.pdf",
   "reel": {
     "src": "videos/20250524_DemoReel.mp4",
     "poster": "images/posters/demo-reel.jpg",
@@ -28,13 +28,6 @@
             "label": "Download 1440p MOV"
           }
         },
-        {
-          "type": "image",
-          "src": "images/Adishesha_thumbnail.jpg",
-          "caption": "Kitchen scene",
-          "width": 288,
-          "height": 162
-        }
       ],
       "tools": [
         "C++",
